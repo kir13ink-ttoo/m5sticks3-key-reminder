@@ -197,6 +197,7 @@ void setup() {
     M5.Display.setCursor(0, 0);
     M5.Display.print("TEST MODE");
 
+    Serial.println("BOOT OK");
     resetBuffer();
 }
 
