@@ -151,10 +151,10 @@ void drawValues() {
 
 void printSerial() {
     Serial.printf(
-        "TEST ax=%.3f ay=%.3f az=%.3f |a|=%.3f amp=%.3f zcr_x=%.1f zcr_y=%.1f "
-        "zcr_z=%.1f dom=%.1f Z=%.3f orient=%c\n",
-        curAx, curAy, curAz, curMag, amp, zcrX, zcrY, zcrZ, domZcr, orientationZ,
-        orient);
+        "TEST t=%lu ax=%.3f ay=%.3f az=%.3f |a|=%.3f amp=%.3f zcr_x=%.1f "
+        "zcr_y=%.1f zcr_z=%.1f dom=%.1f Z=%.3f orient=%c\n",
+        static_cast<unsigned long>(millis()), curAx, curAy, curAz, curMag, amp,
+        zcrX, zcrY, zcrZ, domZcr, orientationZ, orient);
 }
 
 void runSpeakerSweep() {
@@ -199,6 +199,7 @@ void setup() {
 
     Serial.println("BOOT OK");
     resetBuffer();
+    Serial.println("SAMPLE_RATE_HZ=50 WINDOW_SIZE=25");
 }
 
 void loop() {
